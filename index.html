@@ -302,7 +302,8 @@
 
     .plan-btn {
       width: 100%;
-      padding: 10px;
+      min-height: 38px;
+      padding: 9px 10px;
       border-radius: 11px;
       background: #171b26;
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -310,11 +311,30 @@
       text-align: center;
       font-size: 13.5px;
       font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: background 0.2s;
     }
 
     .service-card:hover .plan-btn {
       background: #222736;
+    }
+
+    /* Circular Loading Spinner inside Plans / Explore button */
+    .btn-spinner {
+      width: 17px;
+      height: 17px;
+      border: 2.5px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: btnSpin 0.65s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes btnSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
 
     /* Card Color Borders & Glows */
@@ -410,7 +430,9 @@
     }
 
     .explore-btn {
-      padding: 10px 20px;
+      min-width: 92px;
+      min-height: 38px;
+      padding: 9px 20px;
       border-radius: 12px;
       background: #132220;
       border: 1.5px solid #10b981;
@@ -418,6 +440,9 @@
       font-size: 14px;
       font-weight: 700;
       white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
     }
 
@@ -535,7 +560,7 @@
     <main>
       <!-- Top Two Buttons (Banner Removed) -->
       <div class="quick-actions">
-        <a href="https://t.me/" target="_blank" class="action-btn telegram">
+        <a href="https://t.me/suppurt_team24" target="_blank" class="action-btn telegram">
           <i class="fa-brands fa-telegram"></i> Telegram Support
         </a>
         <a href="https://youtube.com/" target="_blank" class="action-btn youtube">
@@ -550,7 +575,7 @@
       <div class="services-grid">
 
         <!-- Jio -->
-        <a href="jio.html" class="service-card card-jio">
+        <a href="jio.html" class="service-card card-jio" onclick="openService(event, this)">
           <div class="card-top">
             <div class="service-icon icon-jio">Jio</div>
             <div class="service-info">
@@ -562,7 +587,7 @@
         </a>
 
         <!-- Airtel -->
-        <a href="airtel.html" class="service-card card-airtel">
+        <a href="airtel.html" class="service-card card-airtel" onclick="openService(event, this)">
           <div class="card-top">
             <div class="service-icon icon-airtel">
               <i class="fa-solid fa-wifi" style="font-size:14px;"></i>
@@ -577,7 +602,7 @@
         </a>
 
         <!-- Instagram -->
-        <a href="instagram.html" class="service-card card-insta">
+        <a href="instagram.html" class="service-card card-insta" onclick="openService(event, this)">
           <div class="card-top">
             <div class="service-icon icon-insta">
               <i class="fa-brands fa-instagram"></i>
@@ -591,7 +616,7 @@
         </a>
 
         <!-- YouTube -->
-        <a href="youtube.html" class="service-card card-yt">
+        <a href="youtube.html" class="service-card card-yt" onclick="openService(event, this)">
           <div class="card-top">
             <div class="service-icon icon-yt">
               <i class="fa-brands fa-youtube"></i>
@@ -605,7 +630,7 @@
         </a>
 
         <!-- Amazon Prime -->
-        <a href="amazonprime.html" class="service-card card-prime">
+        <a href="amazonprime.html" class="service-card card-prime" onclick="openService(event, this)">
           <div class="card-top">
             <div class="service-icon icon-prime">
               <span>prime</span>
@@ -620,7 +645,7 @@
         </a>
 
         <!-- Free Fire Top-Up -->
-        <a href="freefire.html" class="service-card card-ff">
+        <a href="freefire.html" class="service-card card-ff" onclick="openService(event, this)">
           <div class="card-top">
             <div class="service-icon icon-ff">
               <i class="fa-solid fa-gamepad"></i>
@@ -634,7 +659,7 @@
         </a>
 
         <!-- Google Play Redeem Codes -->
-        <a href="redeemcode.html" class="service-card card-play">
+        <a href="redeemcode.html" class="service-card card-play" onclick="openService(event, this)">
           <div class="card-top">
             <div class="service-icon icon-play">
               <i class="fa-brands fa-google-play"></i>
@@ -679,11 +704,37 @@
     </footer>
   </div>
 
-  <!-- Live Floating Glowing Particles Script -->
+  <!-- Live Floating Glowing Particles & Button Loader Script -->
   <script>
     function toggleMenu() {
       document.getElementById('navDrawer').classList.toggle('open');
     }
+
+    function openService(event, cardElement) {
+      event.preventDefault();
+      const targetUrl = cardElement.getAttribute('href');
+      const btn = cardElement.querySelector('.plan-btn, .explore-btn');
+
+      if (btn && !btn.dataset.loading) {
+        btn.dataset.originalText = btn.innerHTML;
+        btn.dataset.loading = "true";
+        btn.innerHTML = '<span class="btn-spinner"></span>';
+      }
+
+      setTimeout(() => {
+        window.location.href = targetUrl;
+      }, 250);
+    }
+
+    // Back button se wapas aane par button text reset karein
+    window.addEventListener('pageshow', function () {
+      document.querySelectorAll('.plan-btn, .explore-btn').forEach(btn => {
+        if (btn.dataset.originalText) {
+          btn.innerHTML = btn.dataset.originalText;
+          delete btn.dataset.loading;
+        }
+      });
+    });
 
     const canvas = document.getElementById('particles');
     const ctx = canvas.getContext('2d');

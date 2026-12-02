@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Payment - VipSmm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: #090b10;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding: 14px 12px 28px;
+    }
+
+    /* Live Grid & Ambient Glow Background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(239, 68, 68, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.14), transparent 45%);
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* Main Outer Payment Frame */
+    .payment-container {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(180deg, #0e1118 0%, #0b0d13 100%);
+      border: 1.5px solid rgba(239, 68, 68, 0.42);
+      box-shadow: 0 0 28px rgba(239, 68, 68, 0.16), inset 0 0 18px rgba(239, 68, 68, 0.05);
+      border-radius: 22px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Top Order Summary Rows */
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 2px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .summary-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #9ca3af;
+    }
+
+    .summary-value {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      text-align: right;
+    }
+
+    .uid-value {
+      color: #38bdf8;
+      font-size: 15.5px;
+      letter-spacing: 0.3px;
+    }
+
+    /* Pack Subtitle Pill */
+    .pack-pill {
+      margin: 14px 0 16px;
+      background: rgba(239, 68, 68, 0.09);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    /* Amount Due Row */
+    .amount-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 2px 18px;
+    }
+
+    .amount-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f3f4f6;
+    }
+
+    .amount-value {
+      font-size: 28px;
+      font-weight: 900;
+      color: #ef4444;
+      text-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+    }
+
+    /* QR Code Inner Box */
+    .qr-section {
+      background: #10131c;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 18px;
+      padding: 22px 16px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .qr-frame {
+      position: relative;
+      width: 228px;
+      height: 228px;
+      margin: 0 auto 18px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 12px;
+      border: 2.5px solid #ef4444;
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Subtle Live Laser Line over QR */
+    .qr-laser {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ef4444, transparent);
+      box-shadow: 0 0 8px #ef4444;
+      animation: laserScan 2.6s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes laserScan {
+      0% { top: 14px; }
+      100% { top: 210px; }
+    }
+
+    .scan-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .scan-title i {
+      color: #ef4444;
+    }
+
+    .upi-apps {
+      font-size: 12px;
+      font-weight: 500;
+      color: #9ca3af;
+    }
+
+    /* Bottom Awaiting UPI Confirmation Box */
+    .status-box {
+      background: rgba(14, 24, 38, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.08);
+      border-radius: 16px;
+      padding: 15px 15px 14px;
+    }
+
+    .status-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+      animation: dotPulse 1.3s infinite ease-in-out;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.45; }
+    }
+
+    /* Continuously Rotating Sync Icon */
+    .spin-icon {
+      color: #38bdf8;
+      font-size: 15px;
+      animation: spinContinuous 1.6s linear infinite;
+    }
+
+    @keyframes spinContinuous {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .status-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #9ca3af;
+      margin-bottom: 13px;
+    }
+
+    /* Live Moving Verifying Line Bar */
+    .live-progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .live-progress-bar {
+      position: absolute;
+      top: 0;
+      left: -45%;
+      width: 45%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #ef4444, #38bdf8);
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.8);
+      animation: movingVerifyLine 1.8s ease-in-out infinite;
+    }
+
+    @keyframes movingVerifyLine {
+      0% { left: -45%; }
+      50% { left: 100%; }
+      100% { left: -45%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <div class="payment-container">
+    <div>
+      <!-- Package Row -->
+      <div class="summary-row">
+        <span class="summary-label">Package</span>
+        <span class="summary-value" id="packageDisplay">Loading...</span>
+      </div>
+
+      <!-- Target Account / UID Row -->
+      <div class="summary-row">
+        <span class="summary-label">Target Account</span>
+        <span class="summary-value uid-value" id="uidDisplay">UID: ...</span>
+      </div>
+
+      <!-- Pack Subtitle Banner -->
+      <div class="pack-pill" id="packSubtitle">
+        Fast Instant Topup Pack
+      </div>
+
+      <!-- Amount Due Row -->
+      <div class="amount-row">
+        <span class="amount-label">Amount Due</span>
+        <span class="amount-value" id="amountDisplay">₹0</span>
+      </div>
+
+      <!-- QR Code Card -->
+      <div class="qr-section">
+        <div class="qr-frame">
+          <img id="upiQrImage" src="" alt="Scan UPI QR Code" />
+          <div class="qr-laser"></div>
+        </div>
+        <div class="scan-title">
+          <i class="fa-solid fa-qrcode"></i> Scan with Any UPI App
+        </div>
+        <div class="upi-apps">
+          PhonePe &bull; Paytm &bull; FamPay &bull; BHIM
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Live Verifying Status Card -->
+    <div class="status-box">
+      <div class="status-header">
+        <div class="status-left">
+          <span class="pulse-dot"></span>
+          <span>Awaiting UPI Confirmation...</span>
+        </div>
+        <i class="fa-solid fa-arrows-rotate spin-icon"></i>
+      </div>
+      <p class="status-desc">
+        Do not close or back this tab. Your order will be automatically verified and redirected immediately upon payment.
+      </p>
+      <div class="live-progress-track">
+        <div class="live-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function loadOrderDetails() {
+      const params = new URLSearchParams(window.location.search);
+
+      // 1. Naya data URL se lein (agar user abhi select karke aaya hai)
+      const urlUid = params.get("uid");
+      const urlPlan = params.get("plan");
+      const urlAmount = params.get("amount");
+      const urlService = params.get("service");
+
+      // 2. Agar naya data aaya hai toh localStorage update karein taaki refresh par wahi dikhe
+      if (urlUid) localStorage.setItem("vipsmm_active_uid", urlUid);
+      if (urlPlan) localStorage.setItem("vipsmm_active_plan", urlPlan);
+      if (urlAmount) localStorage.setItem("vipsmm_active_amount", urlAmount);
+      if (urlService) localStorage.setItem("vipsmm_active_service", urlService);
+
+      // 3. Final values nikalein (URL > localStorage > fallback)
+      const finalUid = urlUid || localStorage.getItem("vipsmm_active_uid") || localStorage.getItem("order_uid") || "Not Provided";
+      const finalPlan = urlPlan || localStorage.getItem("vipsmm_active_plan") || localStorage.getItem("order_plan") || "200 Diamonds";
+      const finalAmount = urlAmount || localStorage.getItem("vipsmm_active_amount") || localStorage.getItem("order_amount") || "80";
+      const finalService = urlService || localStorage.getItem("vipsmm_active_service") || localStorage.getItem("order_service") || "Free Fire";
+
+      // 4. Screen par values set karein
+      const isFF = finalService.toLowerCase().includes("free fire") || finalPlan.toLowerCase().includes("diamond") || finalPlan.toLowerCase().includes("membership");
+      document.getElementById("packageDisplay").textContent = isFF ? `FF (${finalPlan})` : `${finalService} (${finalPlan})`;
+      document.getElementById("uidDisplay").textContent = `UID: ${finalUid}`;
+      document.getElementById("amountDisplay").textContent = `₹${finalAmount}`;
+
+      if (finalPlan.toLowerCase().includes("membership")) {
+        document.getElementById("packSubtitle").textContent = "VIP Monthly Membership Pack";
+      } else if (Number(finalAmount) <= 100) {
+        document.getElementById("packSubtitle").textContent = "Fast Starter Topup Pack";
+      } else {
+        document.getElementById("packSubtitle").textContent = "Instant Diamond Topup Pack";
+      }
+
+      // 5. Dynamic UPI QR Link banayein (Exact Amount & UPI ID ke saath)
+      const upiId = "paytm.s1td82l@pty";
+      const payeeName = "VipSmm";
+      const txnNote = `UID ${finalUid} - ${finalPlan}`;
+      const upiString = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(payeeName)}&am=${encodeURIComponent(finalAmount)}&cu=INR&tn=${encodeURIComponent(txnNote)}`;
+
+      // QR Code image generate karein
+      const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=4&data=${encodeURIComponent(upiString)}`;
+      document.getElementById("upiQrImage").src = qrApiUrl;
+    })();
+  </script>
+
+</body>
+</html>

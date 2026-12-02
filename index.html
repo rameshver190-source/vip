@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VipSmm - Digital Services & Recharge Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: #090b10;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Live Grid & Particle Canvas Background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(239, 68, 68, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 45%, rgba(59, 130, 246, 0.14), transparent 45%),
+        radial-gradient(circle at 35% 75%, rgba(168, 85, 247, 0.12), transparent 45%),
+        radial-gradient(circle at 75% 85%, rgba(16, 185, 129, 0.12), transparent 45%);
+      animation: ambientShift 10s ease-in-out infinite alternate;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    @keyframes ambientShift {
+      0% { opacity: 0.75; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Main Mobile-First Container */
+    .app-wrapper {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 13, 19, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #ffffff;
+      box-shadow: 0 0 15px rgba(239, 68, 68, 0.45);
+    }
+
+    .brand-name {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: #ffffff;
+    }
+
+    .brand-name span {
+      color: #ef4444;
+    }
+
+    .menu-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #161922;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .menu-btn:hover {
+      border-color: #ef4444;
+    }
+
+    /* Slide-down Navigation Drawer */
+    .nav-drawer {
+      display: none;
+      background: #11141d;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 18px;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-drawer.open {
+      display: flex;
+    }
+
+    .nav-drawer a {
+      color: #d1d5db;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-drawer a:hover {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ffffff;
+    }
+
+    /* Main Content Area */
+    main {
+      padding: 18px 16px 32px;
+      flex: 1;
+    }
+
+    /* Top Quick Action Buttons */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .action-btn {
+      background: rgba(17, 20, 29, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 13px 12px;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .action-btn.telegram {
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.08);
+    }
+
+    .action-btn.telegram i {
+      color: #38bdf8;
+      font-size: 16px;
+    }
+
+    .action-btn.youtube {
+      border-color: rgba(239, 68, 68, 0.35);
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.08);
+    }
+
+    .action-btn.youtube i {
+      color: #ef4444;
+      font-size: 16px;
+    }
+
+    /* Section Heading */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 5px;
+      height: 22px;
+      border-radius: 4px;
+      background: #ef4444;
+      box-shadow: 0 0 10px #ef4444;
+    }
+
+    /* Services 2-Column Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .service-card {
+      background: rgba(15, 18, 26, 0.92);
+      border-radius: 18px;
+      padding: 15px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: #ffffff;
+      position: relative;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .service-info h3 {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .service-info p {
+      font-size: 11.5px;
+      color: #9ca3af;
+      line-height: 1.3;
+    }
+
+    .plan-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 11px;
+      background: #171b26;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .service-card:hover .plan-btn {
+      background: #222736;
+    }
+
+    /* Card Color Borders & Glows */
+    .card-jio {
+      border: 1.5px solid #2563eb;
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.22), inset 0 0 12px rgba(37, 99, 235, 0.08);
+    }
+    .icon-jio {
+      background: #1d4ed8;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .card-airtel {
+      border: 1.5px solid #ef4444;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.22), inset 0 0 12px rgba(239, 68, 68, 0.08);
+    }
+    .icon-airtel {
+      background: #1e1318;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #ef4444;
+      flex-direction: column;
+      font-size: 9px;
+      gap: 1px;
+    }
+
+    .card-insta {
+      border: 1.5px solid #c084fc;
+      box-shadow: 0 0 18px rgba(192, 132, 252, 0.22), inset 0 0 12px rgba(192, 132, 252, 0.08);
+    }
+    .icon-insta {
+      background: linear-gradient(45deg, #f59e0b, #ec4899, #8b5cf6);
+      color: #fff;
+      font-size: 20px;
+    }
+
+    .card-yt {
+      border: 1.5px solid #f43f5e;
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.22), inset 0 0 12px rgba(244, 63, 94, 0.08);
+    }
+    .icon-yt {
+      background: #dc2626;
+      color: #fff;
+      font-size: 18px;
+    }
+
+    .card-prime {
+      border: 1.5px solid #0ea5e9;
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.22), inset 0 0 12px rgba(14, 165, 233, 0.08);
+    }
+    .icon-prime {
+      background: #0f2438;
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      color: #38bdf8;
+      font-size: 11px;
+      flex-direction: column;
+    }
+
+    .card-ff {
+      border: 1.5px solid #f97316;
+      box-shadow: 0 0 18px rgba(249, 115, 22, 0.22), inset 0 0 12px rgba(249, 115, 22, 0.08);
+    }
+    .icon-ff {
+      background: #2b1a10;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: #fb923c;
+      font-size: 18px;
+    }
+
+    /* Full Width Google Play Card */
+    .card-play {
+      grid-column: span 2;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 16px;
+      border: 1.5px solid #10b981;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.24), inset 0 0 14px rgba(16, 185, 129, 0.08);
+    }
+
+    .card-play .card-top {
+      margin-bottom: 0;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-play {
+      background: #0f2922;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      font-size: 19px;
+    }
+
+    .explore-btn {
+      padding: 10px 20px;
+      border-radius: 12px;
+      background: #132220;
+      border: 1.5px solid #10b981;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(11, 13, 19, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 28px 18px 34px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .trust-badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-blue {
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #60a5fa;
+    }
+
+    .badge-gold {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+    }
+
+    .badge-green {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+    }
+
+    .footer-desc {
+      font-size: 12px;
+      color: #9ca3af;
+      line-height: 1.55;
+      max-width: 360px;
+      margin: 0 auto 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .footer-links a {
+      color: #f87171;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .copyright {
+      font-size: 11.5px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Live Background Layers -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <canvas id="particles"></canvas>
+
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header>
+      <a href="index.html" class="brand">
+        <div class="brand-logo">V</div>
+        <div class="brand-name">Vip<span>Smm</span></div>
+      </a>
+      <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </header>
+
+    <!-- Dropdown Menu -->
+    <nav class="nav-drawer" id="navDrawer">
+      <a href="jio.html"><span>Jio Recharge Plans</span><i class="fa-solid fa-chevron-right"></i></a>
+      <a href="airtel.html"><span>Airtel Recharge Plans</span><i class="fa-solid fa-chevron-right"></i></a>
+      <a href="instagram.html"><span>Instagram SMM</span><i class="fa-solid fa-chevron-right"></i></a>
+      <a href="youtube.html"><span>YouTube Services</span><i class="fa-solid fa-chevron-right"></i></a>
+      <a href="amazonprime.html"><span>Amazon Prime</span><i class="fa-solid fa-chevron-right"></i></a>
+      <a href="freefire.html"><span>Free Fire Top-Up</span><i class="fa-solid fa-chevron-right"></i></a>
+      <a href="redeemcode.html"><span>Google Play Redeem Codes</span><i class="fa-solid fa-chevron-right"></i></a>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Top Two Buttons (Banner Removed) -->
+      <div class="quick-actions">
+        <a href="https://t.me/" target="_blank" class="action-btn telegram">
+          <i class="fa-brands fa-telegram"></i> Telegram Support
+        </a>
+        <a href="https://youtube.com/" target="_blank" class="action-btn youtube">
+          <i class="fa-brands fa-youtube"></i> Watch Tutorial
+        </a>
+      </div>
+
+      <!-- Our Services Title -->
+      <h2 class="section-title">OUR SERVICES</h2>
+
+      <!-- Services Cards -->
+      <div class="services-grid">
+
+        <!-- Jio -->
+        <a href="jio.html" class="service-card card-jio">
+          <div class="card-top">
+            <div class="service-icon icon-jio">Jio</div>
+            <div class="service-info">
+              <h3>Jio</h3>
+              <p>Recharge Unlimited 5G</p>
+            </div>
+          </div>
+          <div class="plan-btn">Plans</div>
+        </a>
+
+        <!-- Airtel -->
+        <a href="airtel.html" class="service-card card-airtel">
+          <div class="card-top">
+            <div class="service-icon icon-airtel">
+              <i class="fa-solid fa-wifi" style="font-size:14px;"></i>
+              <span>airtel</span>
+            </div>
+            <div class="service-info">
+              <h3>Airtel</h3>
+              <p>Recharge 5G &amp; 4G</p>
+            </div>
+          </div>
+          <div class="plan-btn">Plans</div>
+        </a>
+
+        <!-- Instagram -->
+        <a href="instagram.html" class="service-card card-insta">
+          <div class="card-top">
+            <div class="service-icon icon-insta">
+              <i class="fa-brands fa-instagram"></i>
+            </div>
+            <div class="service-info">
+              <h3>Instagram</h3>
+              <p>Followers &amp; Likes</p>
+            </div>
+          </div>
+          <div class="plan-btn">Plans</div>
+        </a>
+
+        <!-- YouTube -->
+        <a href="youtube.html" class="service-card card-yt">
+          <div class="card-top">
+            <div class="service-icon icon-yt">
+              <i class="fa-brands fa-youtube"></i>
+            </div>
+            <div class="service-info">
+              <h3>YouTube</h3>
+              <p>Watch-time &amp; Subs</p>
+            </div>
+          </div>
+          <div class="plan-btn">Plans</div>
+        </a>
+
+        <!-- Amazon Prime -->
+        <a href="amazonprime.html" class="service-card card-prime">
+          <div class="card-top">
+            <div class="service-icon icon-prime">
+              <span>prime</span>
+              <i class="fa-solid fa-smile" style="font-size:10px;"></i>
+            </div>
+            <div class="service-info">
+              <h3>Amazon Prime</h3>
+              <p>Monthly Membership</p>
+            </div>
+          </div>
+          <div class="plan-btn">Plans</div>
+        </a>
+
+        <!-- Free Fire Top-Up -->
+        <a href="freefire.html" class="service-card card-ff">
+          <div class="card-top">
+            <div class="service-icon icon-ff">
+              <i class="fa-solid fa-gamepad"></i>
+            </div>
+            <div class="service-info">
+              <h3>Free Fire Top-Up</h3>
+              <p>Diamonds &amp; Events</p>
+            </div>
+          </div>
+          <div class="plan-btn">Plans</div>
+        </a>
+
+        <!-- Google Play Redeem Codes -->
+        <a href="redeemcode.html" class="service-card card-play">
+          <div class="card-top">
+            <div class="service-icon icon-play">
+              <i class="fa-brands fa-google-play"></i>
+            </div>
+            <div class="service-info">
+              <h3>Google Play</h3>
+              <p>Redeem Codes &amp; Credits</p>
+            </div>
+          </div>
+          <div class="explore-btn">Explore</div>
+        </a>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-brand">
+        <div class="brand-logo" style="width:32px;height:32px;font-size:16px;">V</div>
+        <div class="brand-name" style="font-size:21px;">Vip<span>Smm</span></div>
+      </div>
+
+      <div class="trust-badges">
+        <span class="badge badge-blue">VERIFIED</span>
+        <span class="badge badge-gold"><i class="fa-solid fa-bolt"></i> FAST DELIVERY</span>
+        <span class="badge badge-green"><i class="fa-solid fa-circle-check"></i> 100% SECURE</span>
+      </div>
+
+      <p class="footer-desc">
+        VipSmm branding its mobile-friendly 5G recharge and SMM trust panel app. Completely optimized for a mobile viewport view.
+      </p>
+
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Refund Policy</a>
+      </div>
+
+      <div class="copyright">
+        &copy; 2026 VipSmm. All Rights Reserved.
+      </div>
+    </footer>
+  </div>
+
+  <!-- Live Floating Glowing Particles Script -->
+  <script>
+    function toggleMenu() {
+      document.getElementById('navDrawer').classList.toggle('open');
+    }
+
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let width, height, dots = [];
+    const colors = ['#3b82f6', '#ef4444', '#a855f7', '#10b981', '#f97316', '#38bdf8'];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 42; i++) {
+      dots.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 0.8,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: Math.random() * 0.7 + 0.25
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (let d of dots) {
+        d.x += d.vx;
+        d.y += d.vy;
+
+        if (d.x < 0) d.x = width;
+        if (d.x > width) d.x = 0;
+        if (d.y < 0) d.y = height;
+        if (d.y > height) d.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = d.color;
+        ctx.globalAlpha = d.alpha;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = d.color;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>

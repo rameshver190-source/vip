@@ -1,1 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FF Diamonds - VipSmm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
 
+    body {
+      background-color: #090b10;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Live Grid & Particle Canvas Background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(239, 68, 68, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 45%, rgba(59, 130, 246, 0.14), transparent 45%),
+        radial-gradient(circle at 35% 75%, rgba(168, 85, 247, 0.13), transparent 45%),
+        radial-gradient(circle at 75% 85%, rgba(249, 115, 22, 0.13), transparent 45%);
+      animation: ambientShift 10s ease-in-out infinite alternate;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    @keyframes ambientShift {
+      0% { opacity: 0.75; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .app-wrapper {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 13, 19, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #181c26;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    .back-btn:hover {
+      border-color: #ef4444;
+    }
+
+    .page-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .page-title span {
+      color: #ef4444;
+    }
+
+    .header-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #ef4444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    main {
+      padding: 18px 15px 36px;
+      flex: 1;
+    }
+
+    /* Step 1: UID Login Box */
+    .login-card {
+      background: rgba(15, 18, 26, 0.94);
+      border: 1.5px solid #ef4444;
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.22), inset 0 0 14px rgba(239, 68, 68, 0.08);
+      border-radius: 20px;
+      padding: 24px 18px;
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    .login-icon {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #ef4444;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.3);
+    }
+
+    .login-card h2 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .login-card p {
+      font-size: 12.5px;
+      color: #9ca3af;
+      margin-bottom: 18px;
+    }
+
+    .uid-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #0b0e14;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      outline: none;
+      margin-bottom: 14px;
+      text-align: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .uid-input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 14px rgba(59, 130, 246, 0.3);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(239, 68, 68, 0.4);
+      transition: transform 0.18s;
+    }
+
+    .login-btn:active {
+      transform: scale(0.98);
+    }
+
+    .error-msg {
+      color: #f87171;
+      font-size: 12px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* Step 2: Offers Section (Hidden until Login) */
+    #offersSection {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Active Player UID Bar */
+    .uid-bar {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .uid-bar span {
+      color: #d1d5db;
+    }
+
+    .uid-bar strong {
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    .change-uid {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* 16:9 Shining Monthly Membership Banner */
+    .membership-banner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1e1035 0%, #3b0d38 45%, #121c38 100%);
+      border: 2px solid #f59e0b;
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.35), inset 0 0 24px rgba(245, 158, 11, 0.18);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    /* Shining Sweep Effect */
+    .membership-banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.28),
+        transparent
+      );
+      transform: skewX(-25deg);
+      animation: shineSweep 3s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes shineSweep {
+      0% { left: -120%; }
+      55% { left: 150%; }
+      100% { left: 150%; }
+    }
+
+    .banner-left {
+      z-index: 2;
+      max-width: 62%;
+    }
+
+    .banner-tag {
+      display: inline-block;
+      background: linear-gradient(90deg, #f59e0b, #ef4444);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+    }
+
+    .banner-left h3 {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      margin-bottom: 6px;
+    }
+
+    .banner-price-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .banner-price {
+      font-size: 22px;
+      font-weight: 900;
+      color: #fbbf24;
+      text-shadow: 0 0 12px rgba(251, 191, 36, 0.5);
+    }
+
+    .banner-cta {
+      background: #ffffff;
+      color: #111827;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .banner-right {
+      z-index: 2;
+      width: 36%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .banner-right img {
+      width: 100%;
+      max-width: 105px;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.75));
+      animation: floatImg 2.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatImg {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-6px); }
+    }
+
+    /* 2-Column Diamond Offers Grid (Exact Screenshot Style) */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .offer-card {
+      background: rgba(15, 18, 26, 0.94);
+      border-radius: 18px;
+      padding: 16px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .offer-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .offer-img-wrap {
+      width: 82px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .offer-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.5));
+    }
+
+    .offer-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .offer-price {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin-bottom: 13px;
+    }
+
+    .offer-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 11px;
+      background: #171b26;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .offer-btn:hover {
+      background: #23293a;
+    }
+
+    /* Card Border & Price Colors matching screenshot */
+    .glow-blue {
+      border: 1.5px solid #2563eb;
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.24), inset 0 0 12px rgba(37, 99, 235, 0.08);
+    }
+    .glow-blue .offer-price { color: #38bdf8; }
+
+    .glow-red {
+      border: 1.5px solid #ef4444;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.24), inset 0 0 12px rgba(239, 68, 68, 0.08);
+    }
+    .glow-red .offer-price { color: #f87171; }
+
+    .glow-purple {
+      border: 1.5px solid #c084fc;
+      box-shadow: 0 0 18px rgba(192, 132, 252, 0.24), inset 0 0 12px rgba(192, 132, 252, 0.08);
+    }
+    .glow-purple .offer-price { color: #e879f9; }
+
+    .glow-orange {
+      border: 1.5px solid #f97316;
+      box-shadow: 0 0 18px rgba(249, 115, 22, 0.24), inset 0 0 12px rgba(249, 115, 22, 0.08);
+    }
+    .glow-orange .offer-price { color: #fb923c; }
+  </style>
+</head>
+<body>
+
+  <!-- Live Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <canvas id="particles"></canvas>
+
+  <div class="app-wrapper">
+    <!-- Top Header -->
+    <header>
+      <div class="header-left">
+        <a href="index.html" class="back-btn" aria-label="Back">
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div class="page-title">FF <span>Diamonds</span></div>
+      </div>
+      <div class="header-badge">
+        <i class="fa-solid fa-gem"></i>
+      </div>
+    </header>
+
+    <main>
+      <!-- STEP 1: UID Login Section -->
+      <div class="login-card" id="loginSection">
+        <div class="login-icon">
+          <i class="fa-solid fa-gamepad"></i>
+        </div>
+        <h2>Free Fire UID Login</h2>
+        <p>Apna Free Fire Player UID enter karein aur exclusive Diamond offers dekhein</p>
+        <input 
+          type="number" 
+          id="uidInput" 
+          class="uid-input" 
+          placeholder="Enter Player UID (e.g. 123456789)" 
+        />
+        <button class="login-btn" onclick="loginUID()">Login</button>
+        <div class="error-msg" id="errorMsg">Kripya sahi Free Fire UID dalein (kam se kam 6 ank).</div>
+      </div>
+
+      <!-- STEP 2: Offers Section -->
+      <div id="offersSection">
+        <!-- Logged-in UID Strip -->
+        <div class="uid-bar">
+          <span>Player UID: <strong id="displayUid"></strong></span>
+          <button class="change-uid" onclick="logoutUID()">Change UID</button>
+        </div>
+
+        <!-- 16:9 Shining Monthly Membership Banner -->
+        <div class="membership-banner" onclick="selectOffer('Monthly Membership', 299)">
+          <div class="banner-left">
+            <span class="banner-tag"><i class="fa-solid fa-crown"></i> VIP Special</span>
+            <h3>Monthly Membership</h3>
+            <div class="banner-price-row">
+              <span class="banner-price">₹299</span>
+              <span class="banner-cta">Buy Now</span>
+            </div>
+          </div>
+          <div class="banner-right">
+            <img src="diamond.png" alt="Monthly Membership Diamonds">
+          </div>
+        </div>
+
+        <!-- Diamond Offers Grid -->
+        <div class="offers-grid">
+
+          <!-- Offer 1: 200 Diamonds - ₹80 -->
+          <div class="offer-card glow-blue">
+            <div class="offer-img-wrap">
+              <img src="diamond.png" alt="200 Diamonds">
+            </div>
+            <div class="offer-title">200 Diamonds 💎</div>
+            <div class="offer-price">₹80</div>
+            <button class="offer-btn" onclick="selectOffer('200 Diamonds', 80)">Plans</button>
+          </div>
+
+          <!-- Offer 2: 450 Diamonds - ₹140 -->
+          <div class="offer-card glow-red">
+            <div class="offer-img-wrap">
+              <img src="diamond.png" alt="450 Diamonds">
+            </div>
+            <div class="offer-title">450 Diamonds 💎</div>
+            <div class="offer-price">₹140</div>
+            <button class="offer-btn" onclick="selectOffer('450 Diamonds', 140)">Plans</button>
+          </div>
+
+          <!-- Offer 3: 600 Diamonds - ₹240 -->
+          <div class="offer-card glow-purple">
+            <div class="offer-img-wrap">
+              <img src="diamond.png" alt="600 Diamonds">
+            </div>
+            <div class="offer-title">600 Diamonds 💎</div>
+            <div class="offer-price">₹240</div>
+            <button class="offer-btn" onclick="selectOffer('600 Diamonds', 240)">Plans</button>
+          </div>
+
+          <!-- Offer 4: 980 Diamonds - ₹349 -->
+          <div class="offer-card glow-orange">
+            <div class="offer-img-wrap">
+              <img src="diamond.png" alt="980 Diamonds">
+            </div>
+            <div class="offer-title">980 Diamonds 💎</div>
+            <div class="offer-price">₹349</div>
+            <button class="offer-btn" onclick="selectOffer('980 Diamonds', 349)">Plans</button>
+          </div>
+
+          <!-- Offer 5: 1600 Diamonds - ₹450 -->
+          <div class="offer-card glow-blue">
+            <div class="offer-img-wrap">
+              <img src="diamond.png" alt="1600 Diamonds">
+            </div>
+            <div class="offer-title">1600 Diamonds 💎</div>
+            <div class="offer-price">₹450</div>
+            <button class="offer-btn" onclick="selectOffer('1600 Diamonds', 450)">Plans</button>
+          </div>
+
+          <!-- Offer 6: 2800 Diamonds - ₹600 -->
+          <div class="offer-card glow-red">
+            <div class="offer-img-wrap">
+              <img src="diamond.png" alt="2800 Diamonds">
+            </div>
+            <div class="offer-title">2800 Diamonds 💎</div>
+            <div class="offer-price">₹600</div>
+            <button class="offer-btn" onclick="selectOffer('2800 Diamonds', 600)">Plans</button>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let currentUid = "";
+
+    function loginUID() {
+      const input = document.getElementById("uidInput").value.trim();
+      const errorMsg = document.getElementById("errorMsg");
+
+      if (input.length < 6) {
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      errorMsg.style.display = "none";
+      currentUid = input;
+      document.getElementById("displayUid").textContent = currentUid;
+      document.getElementById("loginSection").style.display = "none";
+      document.getElementById("offersSection").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function logoutUID() {
+      document.getElementById("offersSection").style.display = "none";
+      document.getElementById("loginSection").style.display = "block";
+    }
+
+    function selectOffer(planName, price) {
+      // Payment page par UID, plan aur price ke saath bhejta hai
+      const url = `payment.html?uid=${encodeURIComponent(currentUid)}&plan=${encodeURIComponent(planName)}&amount=${encodeURIComponent(price)}`;
+      window.location.href = url;
+    }
+
+    // Live Floating Glowing Particles Effect
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let width, height, dots = [];
+    const colors = ['#3b82f6', '#ef4444', '#a855f7', '#f97316', '#38bdf8'];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 42; i++) {
+      dots.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 0.8,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: Math.random() * 0.7 + 0.25
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (let d of dots) {
+        d.x += d.vx;
+        d.y += d.vy;
+
+        if (d.x < 0) d.x = width;
+        if (d.x > width) d.x = 0;
+        if (d.y < 0) d.y = height;
+        if (d.y > height) d.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = d.color;
+        ctx.globalAlpha = d.alpha;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = d.color;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>

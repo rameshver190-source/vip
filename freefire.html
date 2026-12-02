@@ -353,12 +353,17 @@
     }
 
     .banner-cta {
+      min-width: 74px;
+      min-height: 28px;
       background: #ffffff;
       color: #111827;
       font-size: 11.5px;
       font-weight: 800;
       padding: 6px 12px;
       border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .banner-right {
@@ -440,7 +445,8 @@
 
     .offer-btn {
       width: 100%;
-      padding: 10px;
+      min-height: 38px;
+      padding: 9px 10px;
       border-radius: 11px;
       background: #171b26;
       border: 1px solid rgba(255, 255, 255, 0.14);
@@ -448,11 +454,37 @@
       font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       transition: background 0.2s;
     }
 
     .offer-btn:hover {
       background: #23293a;
+    }
+
+    /* Circular Buffering Spinner inside Plans / Buy Now buttons */
+    .btn-spinner {
+      width: 17px;
+      height: 17px;
+      border: 2.5px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: btnSpin 0.65s linear infinite;
+      display: inline-block;
+    }
+
+    .banner-cta .btn-spinner {
+      width: 15px;
+      height: 15px;
+      border: 2.5px solid rgba(17, 24, 39, 0.22);
+      border-top-color: #111827;
+    }
+
+    @keyframes btnSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
 
     /* Card Border & Price Colors matching screenshot */
@@ -529,7 +561,7 @@
         </div>
 
         <!-- 16:9 Shining Monthly Membership Banner -->
-        <div class="membership-banner" onclick="selectOffer('Monthly Membership', 299)">
+        <div class="membership-banner" onclick="selectOffer('Monthly Membership', 299, this.querySelector('.banner-cta'))">
           <div class="banner-left">
             <span class="banner-tag"><i class="fa-solid fa-crown"></i> VIP Special</span>
             <h3>Monthly Membership</h3>
@@ -553,7 +585,7 @@
             </div>
             <div class="offer-title">200 Diamonds 💎</div>
             <div class="offer-price">₹80</div>
-            <button class="offer-btn" onclick="selectOffer('200 Diamonds', 80)">Plans</button>
+            <button class="offer-btn" onclick="selectOffer('200 Diamonds', 80, this)">Plans</button>
           </div>
 
           <!-- Offer 2: 450 Diamonds - ₹140 -->
@@ -563,7 +595,7 @@
             </div>
             <div class="offer-title">450 Diamonds 💎</div>
             <div class="offer-price">₹140</div>
-            <button class="offer-btn" onclick="selectOffer('450 Diamonds', 140)">Plans</button>
+            <button class="offer-btn" onclick="selectOffer('450 Diamonds', 140, this)">Plans</button>
           </div>
 
           <!-- Offer 3: 600 Diamonds - ₹240 -->
@@ -573,7 +605,7 @@
             </div>
             <div class="offer-title">600 Diamonds 💎</div>
             <div class="offer-price">₹240</div>
-            <button class="offer-btn" onclick="selectOffer('600 Diamonds', 240)">Plans</button>
+            <button class="offer-btn" onclick="selectOffer('600 Diamonds', 240, this)">Plans</button>
           </div>
 
           <!-- Offer 4: 980 Diamonds - ₹349 -->
@@ -583,7 +615,7 @@
             </div>
             <div class="offer-title">980 Diamonds 💎</div>
             <div class="offer-price">₹349</div>
-            <button class="offer-btn" onclick="selectOffer('980 Diamonds', 349)">Plans</button>
+            <button class="offer-btn" onclick="selectOffer('980 Diamonds', 349, this)">Plans</button>
           </div>
 
           <!-- Offer 5: 1600 Diamonds - ₹450 -->
@@ -593,7 +625,7 @@
             </div>
             <div class="offer-title">1600 Diamonds 💎</div>
             <div class="offer-price">₹450</div>
-            <button class="offer-btn" onclick="selectOffer('1600 Diamonds', 450)">Plans</button>
+            <button class="offer-btn" onclick="selectOffer('1600 Diamonds', 450, this)">Plans</button>
           </div>
 
           <!-- Offer 6: 2800 Diamonds - ₹600 -->
@@ -603,7 +635,7 @@
             </div>
             <div class="offer-title">2800 Diamonds 💎</div>
             <div class="offer-price">₹600</div>
-            <button class="offer-btn" onclick="selectOffer('2800 Diamonds', 600)">Plans</button>
+            <button class="offer-btn" onclick="selectOffer('2800 Diamonds', 600, this)">Plans</button>
           </div>
 
         </div>
@@ -636,11 +668,37 @@
       document.getElementById("loginSection").style.display = "block";
     }
 
-    function selectOffer(planName, price) {
-      // Payment page par UID, plan aur price ke saath bhejta hai
-      const url = `payment.html?uid=${encodeURIComponent(currentUid)}&plan=${encodeURIComponent(planName)}&amount=${encodeURIComponent(price)}`;
-      window.location.href = url;
+    function selectOffer(planName, price, btnElement) {
+      if (btnElement && !btnElement.dataset.loading) {
+        btnElement.dataset.originalText = btnElement.innerHTML;
+        btnElement.dataset.loading = "true";
+        btnElement.innerHTML = '<span class="btn-spinner"></span>';
+      }
+
+      const uidToSend = currentUid || document.getElementById("uidInput").value.trim();
+      const category = planName.toLowerCase().includes("membership") ? "Free Fire Membership" : "Free Fire Diamonds";
+
+      localStorage.setItem("order_uid", uidToSend);
+      localStorage.setItem("order_service", category);
+      localStorage.setItem("order_plan", planName);
+      localStorage.setItem("order_amount", price);
+
+      // Payment page par UID, service, plan aur price ke saath bhejta hai
+      const url = `payment.html?uid=${encodeURIComponent(uidToSend)}&service=${encodeURIComponent(category)}&plan=${encodeURIComponent(planName)}&amount=${encodeURIComponent(price)}`;
+      setTimeout(() => {
+        window.location.href = url;
+      }, 250);
     }
+
+    // Back button se wapas aane par button text reset karein
+    window.addEventListener('pageshow', function () {
+      document.querySelectorAll('.offer-btn, .banner-cta').forEach(btn => {
+        if (btn.dataset.originalText) {
+          btn.innerHTML = btn.dataset.originalText;
+          delete btn.dataset.loading;
+        }
+      });
+    });
 
     // Live Floating Glowing Particles Effect
     const canvas = document.getElementById('particles');

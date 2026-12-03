@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Play Redeem Codes - VipSmm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: #090b10;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Live Grid & Particle Canvas Background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.16), transparent 45%),
+        radial-gradient(circle at 80% 45%, rgba(59, 130, 246, 0.14), transparent 45%),
+        radial-gradient(circle at 35% 75%, rgba(168, 85, 247, 0.13), transparent 45%),
+        radial-gradient(circle at 75% 85%, rgba(249, 115, 22, 0.13), transparent 45%);
+      animation: ambientShift 10s ease-in-out infinite alternate;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    @keyframes ambientShift {
+      0% { opacity: 0.75; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .app-wrapper {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 13, 19, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #181c26;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    .back-btn:hover {
+      border-color: #10b981;
+    }
+
+    .page-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .page-title span {
+      color: #34d399;
+    }
+
+    .header-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    main {
+      padding: 18px 15px 38px;
+      flex: 1;
+    }
+
+    /* Step 1: Gmail Login Box */
+    .login-card {
+      background: rgba(15, 18, 26, 0.94);
+      border: 1.5px solid #10b981;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.24), inset 0 0 14px rgba(16, 185, 129, 0.08);
+      border-radius: 20px;
+      padding: 26px 18px;
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    .login-icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #34d399;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.3);
+    }
+
+    .login-card h2 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .login-card p {
+      font-size: 12.5px;
+      color: #9ca3af;
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .gmail-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: #0b0e14;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 600;
+      outline: none;
+      margin-bottom: 14px;
+      text-align: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .gmail-input:focus {
+      border-color: #10b981;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.4);
+      transition: transform 0.18s;
+    }
+
+    .login-btn:active {
+      transform: scale(0.98);
+    }
+
+    .error-msg {
+      color: #f87171;
+      font-size: 12px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* Step 2: Redeem Offers Section */
+    #offersSection {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Active Gmail Strip */
+    .gmail-bar {
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .gmail-bar span {
+      color: #d1d5db;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .gmail-bar strong {
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    .change-gmail {
+      background: rgba(255, 255, 255, 0.09);
+      border: none;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Top Custom Amount Box */
+    .custom-amount-card {
+      background: rgba(15, 18, 26, 0.96);
+      border: 1.5px solid #10b981;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.25), inset 0 0 14px rgba(16, 185, 129, 0.08);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+    }
+
+    .custom-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .custom-title i {
+      color: #34d399;
+    }
+
+    .custom-sub {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-bottom: 13px;
+    }
+
+    .amount-input-box {
+      display: flex;
+      align-items: center;
+      background: #0b0e14;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .amount-input-box:focus-within {
+      border-color: #10b981;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
+    }
+
+    .rupee-prefix {
+      padding: 13px 14px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #34d399;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .custom-input {
+      width: 100%;
+      padding: 13px 14px;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      outline: none;
+    }
+
+    .preview-banner {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px dashed rgba(52, 211, 153, 0.45);
+      border-radius: 11px;
+      padding: 11px 12px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #a7f3d0;
+      margin-bottom: 13px;
+    }
+
+    .preview-banner strong {
+      color: #fbbf24;
+      font-weight: 900;
+    }
+
+    .custom-error {
+      color: #f87171;
+      font-size: 12px;
+      margin-bottom: 10px;
+      text-align: center;
+      display: none;
+    }
+
+    .custom-buy-btn {
+      width: 100%;
+      min-height: 42px;
+      padding: 11px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.38);
+      transition: opacity 0.2s;
+    }
+
+    .custom-buy-btn:hover {
+      opacity: 0.94;
+    }
+
+    /* Section Label */
+    .grid-heading {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .grid-heading::before {
+      content: "";
+      width: 4px;
+      height: 20px;
+      border-radius: 4px;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+    }
+
+    /* 2-Column Collage Grid (Same as Diamond Page) */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .offer-card {
+      background: rgba(15, 18, 26, 0.94);
+      border-radius: 18px;
+      padding: 16px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .offer-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .offer-img-wrap {
+      width: 82px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .offer-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(52, 211, 153, 0.5));
+    }
+
+    .offer-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 5px;
+      line-height: 1.25;
+    }
+
+    .offer-price {
+      font-size: 15px;
+      font-weight: 900;
+      margin-bottom: 13px;
+    }
+
+    .offer-btn {
+      width: 100%;
+      min-height: 38px;
+      padding: 9px 10px;
+      border-radius: 11px;
+      background: #171b26;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .offer-btn:hover {
+      background: #23293a;
+    }
+
+    /* Circular Buffering Spinner */
+    .btn-spinner {
+      width: 17px;
+      height: 17px;
+      border: 2.5px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: btnSpin 0.65s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes btnSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Card Glow Borders */
+    .glow-green {
+      border: 1.5px solid #10b981;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.24), inset 0 0 12px rgba(16, 185, 129, 0.08);
+    }
+    .glow-green .offer-price { color: #34d399; }
+
+    .glow-blue {
+      border: 1.5px solid #2563eb;
+      box-shadow: 0 0 18px rgba(37, 99, 235, 0.24), inset 0 0 12px rgba(37, 99, 235, 0.08);
+    }
+    .glow-blue .offer-price { color: #38bdf8; }
+
+    .glow-purple {
+      border: 1.5px solid #c084fc;
+      box-shadow: 0 0 18px rgba(192, 132, 252, 0.24), inset 0 0 12px rgba(192, 132, 252, 0.08);
+    }
+    .glow-purple .offer-price { color: #e879f9; }
+
+    .glow-orange {
+      border: 1.5px solid #f97316;
+      box-shadow: 0 0 18px rgba(249, 115, 22, 0.24), inset 0 0 12px rgba(249, 115, 22, 0.08);
+    }
+    .glow-orange .offer-price { color: #fb923c; }
+  </style>
+</head>
+<body>
+
+  <!-- Live Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <canvas id="particles"></canvas>
+
+  <div class="app-wrapper">
+    <!-- Top Header -->
+    <header>
+      <div class="header-left">
+        <a href="index.html" class="back-btn" aria-label="Back">
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div class="page-title">Google Play <span>Codes</span></div>
+      </div>
+      <div class="header-badge">
+        <i class="fa-brands fa-google-play"></i>
+      </div>
+    </header>
+
+    <main>
+      <!-- STEP 1: Gmail Login Section -->
+      <div class="login-card" id="loginSection">
+        <div class="login-icon">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <h2>Gmail Login</h2>
+        <p>Apna Gmail ID enter karein jis par aapko Google Play Redeem Code receive karna hai</p>
+        <input 
+          type="email" 
+          id="gmailInput" 
+          class="gmail-input" 
+          placeholder="Enter your Gmail (e.g. name@gmail.com)" 
+        />
+        <button class="login-btn" onclick="loginGmail()">Login</button>
+        <div class="error-msg" id="errorMsg">Kripya sahi Gmail ID dalein (jaise: name@gmail.com).</div>
+      </div>
+
+      <!-- STEP 2: Custom Box + 2-Column Collage Grid Offers -->
+      <div id="offersSection">
+        <!-- Logged-in Gmail Strip -->
+        <div class="gmail-bar">
+          <span>Gmail: <strong id="displayGmail"></strong></span>
+          <button class="change-gmail" onclick="logoutGmail()">Change</button>
+        </div>
+
+        <!-- Top Empty Custom Amount Box -->
+        <div class="custom-amount-card">
+          <div class="custom-title">
+            <i class="fa-solid fa-gift"></i> Custom Redeem Code Offer (2X Value)
+          </div>
+          <p class="custom-sub">Minimum ₹100 dalein aur paayein double value ka Google Play Redeem Code</p>
+          
+          <div class="amount-input-box">
+            <span class="rupee-prefix">₹</span>
+            <input 
+              type="number" 
+              id="customAmountInput" 
+              class="custom-input" 
+              placeholder="Enter amount (Min ₹100)" 
+              oninput="updateCustomPreview()"
+            />
+          </div>
+
+          <div class="preview-banner" id="customPreviewText">
+            ₹100 me <strong>₹200 ka Redeem Code</strong> milega
+          </div>
+
+          <div class="custom-error" id="customErrorMsg">
+            Minimum ₹100 dalein! ₹100 se kam ka koi offer available nahi hai.
+          </div>
+
+          <button class="custom-buy-btn" onclick="buyCustomRedeem(this)">Buy Now</button>
+        </div>
+
+        <!-- Collage Grid Heading -->
+        <h2 class="grid-heading">POPULAR REDEEM PACKS</h2>
+
+        <!-- 2-Column Collage Grid (₹200 to ₹2000 Redeem Codes) -->
+        <div class="offers-grid">
+
+          <!-- Offer 1: ₹200 Redeem Code at ₹100 -->
+          <div class="offer-card glow-green">
+            <div class="offer-img-wrap">
+              <img src="diamond.png" alt="₹200 Redeem Code">
+            </div>
+            <div class="offer-title">₹200 Redeem Code</div>
+            <div class="offer-price">₹100</div>
+            <button class="offer-btn" onclick="selectRedeemOffer('₹200 Google Play Redeem Code', 100, this)">Buy Now</button>
+          </div>
+
+          <!-- Offer 2: ₹400 Redeem Code at ₹200 -->
+          <div class="offer-card glow-blue">
+            <div class="offer-img-wrap">
+              <img src="diamond.png" alt="₹400 Redeem Code">
+            </div>
+            <div class="offer-title">₹400 Redeem Code</div>
+            <div class="offer-price">₹200</div>
+            <button class="offer-btn" onclick="selectRedeemOffer('₹400 Google Play Redeem Code', 200, this)">Buy Now</button>
+          </div>
+
+          <!-- Offer 3: ₹600 Redeem Code at ₹300 -->
+          <div class="offer-card glow-purple">
+            <div class="offer-img-wrap">
+              <img src="diamond.png" alt="₹600 Redeem Code">
+            </div>
+            <div class="offer-title">₹600 Redeem Code</div>
+            <div class="offer-price">₹300</div>
+            <button class="offer-btn" onclick="selectRedeemOffer('₹600 Google Play Redeem Code', 300, this)">Buy Now</button>
+          </div>
+
+          <!-- Offer 4: ₹1000 Redeem Code at ₹500 -->
+          <div class="offer-card glow-orange">
+            <div class="offer-img-wrap">
+              <img src="diamond.png" alt="₹1000 Redeem Code">
+            </div>
+            <div class="offer-title">₹1000 Redeem Code</div>
+            <div class="offer-price">₹500</div>
+            <button class="offer-btn" onclick="selectRedeemOffer('₹1000 Google Play Redeem Code', 500, this)">Buy Now</button>
+          </div>
+
+          <!-- Offer 5: ₹1500 Redeem Code at ₹750 -->
+          <div class="offer-card glow-green">
+            <div class="offer-img-wrap">
+              <img src="diamond.png" alt="₹1500 Redeem Code">
+            </div>
+            <div class="offer-title">₹1500 Redeem Code</div>
+            <div class="offer-price">₹750</div>
+            <button class="offer-btn" onclick="selectRedeemOffer('₹1500 Google Play Redeem Code', 750, this)">Buy Now</button>
+          </div>
+
+          <!-- Offer 6: ₹2000 Redeem Code at ₹1000 -->
+          <div class="offer-card glow-blue">
+            <div class="offer-img-wrap">
+              <img src="diamond.png" alt="₹2000 Redeem Code">
+            </div>
+            <div class="offer-title">₹2000 Redeem Code</div>
+            <div class="offer-price">₹1000</div>
+            <button class="offer-btn" onclick="selectRedeemOffer('₹2000 Google Play Redeem Code', 1000, this)">Buy Now</button>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let currentUserGmail = "";
+
+    function loginGmail() {
+      const val = document.getElementById("gmailInput").value.trim().toLowerCase();
+      const errorMsg = document.getElementById("errorMsg");
+
+      // Valid email/gmail check
+      const isValidEmail = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(val);
+      if (!isValidEmail) {
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      errorMsg.style.display = "none";
+      currentUserGmail = val;
+      document.getElementById("displayGmail").textContent = currentUserGmail;
+      document.getElementById("loginSection").style.display = "none";
+      document.getElementById("offersSection").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function logoutGmail() {
+      document.getElementById("offersSection").style.display = "none";
+      document.getElementById("loginSection").style.display = "block";
+    }
+
+    function updateCustomPreview() {
+      const raw = document.getElementById("customAmountInput").value.trim();
+      const previewEl = document.getElementById("customPreviewText");
+      const errEl = document.getElementById("customErrorMsg");
+      const amt = Number(raw);
+
+      if (!raw || amt <= 0) {
+        errEl.style.display = "none";
+        previewEl.innerHTML = `₹100 me <strong>₹200 ka Redeem Code</strong> milega`;
+        return;
+      }
+
+      if (amt < 100) {
+        errEl.style.display = "block";
+        previewEl.innerHTML = `₹100 se kam ka offer available nahi hai (Min ₹100)`;
+        return;
+      }
+
+      errEl.style.display = "none";
+      const codeValue = amt * 2;
+      previewEl.innerHTML = `₹${amt} me <strong>₹${codeValue} ka Redeem Code</strong> milega`;
+    }
+
+    function buyCustomRedeem(btnElement) {
+      const raw = document.getElementById("customAmountInput").value.trim();
+      const amt = Number(raw);
+      const errEl = document.getElementById("customErrorMsg");
+
+      if (!raw || isNaN(amt) || amt < 100) {
+        errEl.style.display = "block";
+        return;
+      }
+
+      errEl.style.display = "none";
+      const codeValue = amt * 2;
+      selectRedeemOffer(`₹${codeValue} Google Play Redeem Code`, amt, btnElement);
+    }
+
+    function selectRedeemOffer(planName, price, btnElement) {
+      if (btnElement && !btnElement.dataset.loading) {
+        btnElement.dataset.originalText = btnElement.innerHTML;
+        btnElement.dataset.loading = "true";
+        btnElement.innerHTML = '<span class="btn-spinner"></span>';
+      }
+
+      const gmailToSend = currentUserGmail || document.getElementById("gmailInput").value.trim();
+
+      localStorage.setItem("order_uid", gmailToSend);
+      localStorage.setItem("order_service", "Google Play Redeem Code");
+      localStorage.setItem("order_plan", planName);
+      localStorage.setItem("order_amount", price);
+
+      const url = `payment.html?uid=${encodeURIComponent(gmailToSend)}&service=${encodeURIComponent("Google Play Redeem Code")}&plan=${encodeURIComponent(planName)}&amount=${encodeURIComponent(price)}`;
+      setTimeout(() => {
+        window.location.href = url;
+      }, 250);
+    }
+
+    // Back button se wapas aane par button text reset karein
+    window.addEventListener('pageshow', function () {
+      document.querySelectorAll('.offer-btn, .custom-buy-btn').forEach(btn => {
+        if (btn.dataset.originalText) {
+          btn.innerHTML = btn.dataset.originalText;
+          delete btn.dataset.loading;
+        }
+      });
+    });
+
+    // Live Floating Glowing Particles Effect
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let width, height, dots = [];
+    const colors = ['#10b981', '#3b82f6', '#a855f7', '#f97316', '#34d399'];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 42; i++) {
+      dots.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 0.8,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: Math.random() * 0.7 + 0.25
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (let d of dots) {
+        d.x += d.vx;
+        d.y += d.vy;
+
+        if (d.x < 0) d.x = width;
+        if (d.x > width) d.x = 0;
+        if (d.y < 0) d.y = height;
+        if (d.y > height) d.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = d.color;
+        ctx.globalAlpha = d.alpha;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = d.color;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>

@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Growth &amp; SMM Services - VipSmm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: #090b10;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Live Grid & Particle Canvas Background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 36px 36px;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(239, 68, 68, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 45%, rgba(220, 38, 38, 0.15), transparent 45%),
+        radial-gradient(circle at 40% 80%, rgba(245, 158, 11, 0.12), transparent 45%);
+      animation: ambientShift 10s ease-in-out infinite alternate;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    @keyframes ambientShift {
+      0% { opacity: 0.75; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .app-wrapper {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 13, 19, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #181c26;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    .back-btn:hover {
+      border-color: #ef4444;
+    }
+
+    .page-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .page-title span {
+      color: #ef4444;
+    }
+
+    .yt-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.5);
+    }
+
+    main {
+      padding: 18px 15px 38px;
+      flex: 1;
+    }
+
+    /* Step 1: YouTube Channel Link Verification Card */
+    .login-card {
+      background: rgba(15, 18, 26, 0.94);
+      border: 1.5px solid #ef4444;
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.25), inset 0 0 14px rgba(239, 68, 68, 0.08);
+      border-radius: 20px;
+      padding: 26px 18px;
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    .login-logo {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #ffffff;
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.5);
+    }
+
+    .login-card h2 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .login-card p {
+      font-size: 12.5px;
+      color: #9ca3af;
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .link-input {
+      width: 100%;
+      padding: 14px 14px;
+      border-radius: 12px;
+      background: #0b0e14;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      outline: none;
+      margin-bottom: 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .link-input:focus {
+      border-color: #ef4444;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.3);
+    }
+
+    .verify-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(239, 68, 68, 0.45);
+      transition: transform 0.18s;
+    }
+
+    .verify-btn:active {
+      transform: scale(0.98);
+    }
+
+    .error-msg {
+      color: #f87171;
+      font-size: 12px;
+      margin-top: 11px;
+      line-height: 1.4;
+      display: none;
+    }
+
+    /* Step 2: Offers Section */
+    #offersSection {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Active Channel Bar */
+    .channel-bar {
+      background: rgba(239, 68, 68, 0.11);
+      border: 1px solid rgba(239, 68, 68, 0.38);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .channel-bar span {
+      color: #d1d5db;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .channel-bar strong {
+      color: #f87171;
+      font-weight: 800;
+    }
+
+    .change-btn {
+      background: rgba(255, 255, 255, 0.09);
+      border: none;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Category Filter Tabs */
+    .filter-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      background: #141822;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #9ca3af;
+      padding: 9px 4px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+    }
+
+    /* Offers List */
+    .offers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .offer-card {
+      background: rgba(15, 18, 26, 0.94);
+      border-radius: 16px;
+      padding: 15px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s ease;
+    }
+
+    .offer-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .offer-card.red-glow {
+      border: 1.5px solid #ef4444;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.22), inset 0 0 10px rgba(239, 68, 68, 0.06);
+    }
+
+    .offer-card.blue-glow {
+      border: 1.5px solid #3b82f6;
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.22), inset 0 0 10px rgba(59, 130, 246, 0.06);
+    }
+
+    .offer-card.purple-glow {
+      border: 1.5px solid #a855f7;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.22), inset 0 0 10px rgba(168, 85, 247, 0.06);
+    }
+
+    .offer-card.gold-glow {
+      border: 1.5px solid #f59e0b;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.26), inset 0 0 12px rgba(245, 158, 11, 0.08);
+    }
+
+    .offer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .offer-icon {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .icon-subs {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #f87171;
+    }
+
+    .icon-watch {
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #60a5fa;
+    }
+
+    .icon-views {
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #c084fc;
+    }
+
+    .icon-monetize {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+    }
+
+    .offer-details h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .offer-details p {
+      font-size: 11.5px;
+      color: #9ca3af;
+      margin-bottom: 5px;
+    }
+
+    .offer-price {
+      font-size: 16px;
+      font-weight: 900;
+      color: #34d399;
+    }
+
+    .buy-btn {
+      min-width: 92px;
+      min-height: 38px;
+      padding: 9px 14px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.32);
+      transition: opacity 0.2s;
+    }
+
+    .buy-btn:hover {
+      opacity: 0.92;
+    }
+
+    /* Circular Buffering Spinner inside Buy Now button */
+    .btn-spinner {
+      width: 17px;
+      height: 17px;
+      border: 2.5px solid rgba(255, 255, 255, 0.28);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: btnSpin 0.65s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes btnSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Live Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+  <canvas id="particles"></canvas>
+
+  <div class="app-wrapper">
+    <!-- Top Header -->
+    <header>
+      <div class="header-left">
+        <a href="index.html" class="back-btn" aria-label="Back">
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div class="page-title">YouTube <span>Boost</span></div>
+      </div>
+      <div class="yt-badge">
+        <i class="fa-brands fa-youtube"></i>
+      </div>
+    </header>
+
+    <main>
+      <!-- STEP 1: YouTube Channel Link Input -->
+      <div class="login-card" id="loginSection">
+        <div class="login-logo">
+          <i class="fa-brands fa-youtube"></i>
+        </div>
+        <h2>Enter YouTube Channel Link</h2>
+        <p>Apne YouTube channel ka sahi link paste karein (e.g. https://www.youtube.com/@YourChannel)</p>
+        
+        <input 
+          type="url" 
+          id="ytLinkInput" 
+          class="link-input" 
+          placeholder="https://www.youtube.com/@yourchannel" 
+        />
+
+        <button class="verify-btn" onclick="verifyYouTubeLink()">Continue to Offers</button>
+        <div class="error-msg" id="errorMsg">
+          Galat link! Kripya sahi YouTube channel link dalein (jaise: https://www.youtube.com/@channelname ya /channel/UC...).
+        </div>
+      </div>
+
+      <!-- STEP 2: YouTube Offers Section (All ₹100+) -->
+      <div id="offersSection">
+        <!-- Verified Channel Bar -->
+        <div class="channel-bar">
+          <span>Channel: <strong id="displayChannel">@channel</strong></span>
+          <button class="change-btn" onclick="changeYouTubeLink()">Change Link</button>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+          <button class="tab-btn active" onclick="filterOffers('all', this)">All</button>
+          <button class="tab-btn" onclick="filterOffers('subs', this)">Subscribers</button>
+          <button class="tab-btn" onclick="filterOffers('watchtime', this)">Watch-Time</button>
+          <button class="tab-btn" onclick="filterOffers('views', this)">Views &amp; Likes</button>
+        </div>
+
+        <!-- Offers List (Minimum ₹110, No offer below ₹100) -->
+        <div class="offers-list">
+
+          <!-- Views 1: ₹110 -->
+          <div class="offer-card purple-glow" data-cat="views">
+            <div class="offer-left">
+              <div class="offer-icon icon-views"><i class="fa-solid fa-play"></i></div>
+              <div class="offer-details">
+                <h3>5,000 Real Video Views</h3>
+                <p>High Retention &bull; Non-Drop</p>
+                <div class="offer-price">₹110</div>
+              </div>
+            </div>
+            <button class="buy-btn" onclick="selectYouTubeOffer('5,000 YouTube Views', 110, this)">Buy Now</button>
+          </div>
+
+          <!-- Likes 1: ₹120 -->
+          <div class="offer-card purple-glow" data-cat="views">
+            <div class="offer-left">
+              <div class="offer-icon icon-views"><i class="fa-solid fa-thumbs-up"></i></div>
+              <div class="offer-details">
+                <h3>2,000 Real Video Likes</h3>
+                <p>Instant Start &bull; 100% Safe</p>
+                <div class="offer-price">₹120</div>
+              </div>
+            </div>
+            <button class="buy-btn" onclick="selectYouTubeOffer('2,000 YouTube Likes', 120, this)">Buy Now</button>
+          </div>
+
+          <!-- Subs 1: ₹149 -->
+          <div class="offer-card red-glow" data-cat="subs">
+            <div class="offer-left">
+              <div class="offer-icon icon-subs"><i class="fa-solid fa-user-plus"></i></div>
+              <div class="offer-details">
+                <h3>500 Real Subscribers</h3>
+                <p>Non-Drop &bull; Lifetime Refill</p>
+                <div class="offer-price">₹149</div>
+              </div>
+            </div>
+            <button class="buy-btn" onclick="selectYouTubeOffer('500 YouTube Subscribers', 149, this)">Buy Now</button>
+          </div>
+
+          <!-- Watch-Time 1: ₹199 -->
+          <div class="offer-card blue-glow" data-cat="watchtime">
+            <div class="offer-left">
+              <div class="offer-icon icon-watch"><i class="fa-solid fa-clock"></i></div>
+              <div class="offer-details">
+                <h3>500 Hours Watch-Time</h3>
+                <p>Monetization Safe &bull; Fast</p>
+                <div class="offer-price">₹199</div>
+              </div>
+            </div>
+            <button class="buy-btn" onclick="selectYouTubeOffer('500 Hours YouTube Watch-Time', 199, this)">Buy Now</button>
+          </div>
+
+          <!-- Subs 2: ₹279 -->
+          <div class="offer-card red-glow" data-cat="subs">
+            <div class="offer-left">
+              <div class="offer-icon icon-subs"><i class="fa-solid fa-user-plus"></i></div>
+              <div class="offer-details">
+                <h3>1,000 Real Subscribers</h3>
+                <p>1K Milestone Pack &bull; Non-Drop</p>
+                <div class="offer-price">₹279</div>
+              </div>
+            </div>
+            <button class="buy-btn" onclick="selectYouTubeOffer('1,000 YouTube Subscribers', 279, this)">Buy Now</button>
+          </div>
+
+          <!-- Views 2: ₹299 -->
+          <div class="offer-card purple-glow" data-cat="views">
+            <div class="offer-left">
+              <div class="offer-icon icon-views"><i class="fa-solid fa-play"></i></div>
+              <div class="offer-details">
+                <h3>20,000 Real Video Views</h3>
+                <p>Organic Boost &bull; Ultra Fast</p>
+                <div class="offer-price">₹299</div>
+              </div>
+            </div>
+            <button class="buy-btn" onclick="selectYouTubeOffer('20,000 YouTube Views', 299, this)">Buy Now</button>
+          </div>
+
+          <!-- Watch-Time 2: ₹349 -->
+          <div class="offer-card blue-glow" data-cat="watchtime">
+            <div class="offer-left">
+              <div class="offer-icon icon-watch"><i class="fa-solid fa-clock"></i></div>
+              <div class="offer-details">
+                <h3>1,000 Hours Watch-Time</h3>
+                <p>Long Video Support &bull; Safe</p>
+                <div class="offer-price">₹349</div>
+              </div>
+            </div>
+            <button class="buy-btn" onclick="selectYouTubeOffer('1,000 Hours YouTube Watch-Time', 349, this)">Buy Now</button>
+          </div>
+
+          <!-- Subs 3: ₹599 -->
+          <div class="offer-card red-glow" data-cat="subs">
+            <div class="offer-left">
+              <div class="offer-icon icon-subs"><i class="fa-solid fa-user-plus"></i></div>
+              <div class="offer-details">
+                <h3>2,500 Real Subscribers</h3>
+                <p>Active Indian &amp; Global Mix</p>
+                <div class="offer-price">₹599</div>
+              </div>
+            </div>
+            <button class="buy-btn" onclick="selectYouTubeOffer('2,500 YouTube Subscribers', 599, this)">Buy Now</button>
+          </div>
+
+          <!-- Full Monetization Pack: ₹999 -->
+          <div class="offer-card gold-glow" data-cat="watchtime">
+            <div class="offer-left">
+              <div class="offer-icon icon-monetize"><i class="fa-solid fa-crown"></i></div>
+              <div class="offer-details">
+                <h3>4,000 Hours + 1K Subs</h3>
+                <p>Complete Channel Monetization Pack</p>
+                <div class="offer-price">₹999</div>
+              </div>
+            </div>
+            <button class="buy-btn" onclick="selectYouTubeOffer('YouTube Monetization Pack (1K Subs + 4K Watch-Time)', 999, this)">Buy Now</button>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let verifiedChannelName = "";
+
+    function extractYouTubeChannel(rawInput) {
+      let val = rawInput.trim();
+      if (!val) return null;
+
+      if (!/^https?:\/\//i.test(val)) {
+        val = "https://" + val;
+      }
+
+      try {
+        const parsedUrl = new URL(val);
+        const host = parsedUrl.hostname.toLowerCase();
+
+        // Sirf valid youtube.com domains allow karein (youtu.be video shortlinks block rahenge)
+        if (host !== "youtube.com" && host !== "www.youtube.com" && host !== "m.youtube.com") {
+          return null;
+        }
+
+        const segments = parsedUrl.pathname.split("/").filter(Boolean);
+        if (segments.length === 0) return null;
+
+        const first = segments[0];
+        const firstLower = first.toLowerCase();
+
+        // Video watch, shorts, playlist, feed jaise non-channel links ko block karein
+        const blockedPaths = ["watch", "shorts", "playlist", "feed", "results", "gaming", "live", "clip", "post", "premium"];
+        if (blockedPaths.includes(firstLower)) {
+          return null;
+        }
+
+        // Format 1: youtube.com/@handle
+        if (first.startsWith("@")) {
+          const handle = first.slice(1);
+          if (/^[a-zA-Z0-9._-]{3,30}$/.test(handle)) {
+            return "@" + handle;
+          }
+          return null;
+        }
+
+        // Format 2: youtube.com/channel/UC... ya /c/name ya /user/name
+        if (["channel", "c", "user"].includes(firstLower)) {
+          if (segments.length < 2) return null;
+          const idPart = segments[1];
+          if (firstLower === "channel") {
+            if (/^UC[a-zA-Z0-9_-]{18,26}$/.test(idPart)) {
+              return idPart;
+            }
+            return null;
+          }
+          if (/^[a-zA-Z0-9._-]{3,40}$/.test(idPart)) {
+            return "@" + idPart;
+          }
+          return null;
+        }
+
+        // Format 3: Legacy custom channel URL youtube.com/channelname
+        if (segments.length === 1 && /^[a-zA-Z0-9._-]{3,30}$/.test(first)) {
+          return "@" + first;
+        }
+
+        return null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function verifyYouTubeLink() {
+      const inputVal = document.getElementById("ytLinkInput").value;
+      const errorMsg = document.getElementById("errorMsg");
+      const channelIdentifier = extractYouTubeChannel(inputVal);
+
+      if (!channelIdentifier) {
+        errorMsg.style.display = "block";
+        return;
+      }
+
+      errorMsg.style.display = "none";
+      verifiedChannelName = channelIdentifier;
+
+      document.getElementById("displayChannel").textContent = verifiedChannelName;
+      document.getElementById("loginSection").style.display = "none";
+      document.getElementById("offersSection").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function changeYouTubeLink() {
+      document.getElementById("offersSection").style.display = "none";
+      document.getElementById("loginSection").style.display = "block";
+    }
+
+    function filterOffers(category, btnEl) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+
+      document.querySelectorAll(".offer-card").forEach(card => {
+        if (category === "all" || card.dataset.cat === category) {
+          card.style.display = "flex";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+
+    function selectYouTubeOffer(planName, price, btnElement) {
+      if (btnElement && !btnElement.dataset.loading) {
+        btnElement.dataset.originalText = btnElement.innerHTML;
+        btnElement.dataset.loading = "true";
+        btnElement.innerHTML = '<span class="btn-spinner"></span>';
+      }
+
+      const channelToSend = verifiedChannelName || "@youtube_channel";
+
+      localStorage.setItem("order_uid", channelToSend);
+      localStorage.setItem("order_service", "YouTube SMM");
+      localStorage.setItem("order_plan", planName);
+      localStorage.setItem("order_amount", price);
+
+      const url = `payment.html?uid=${encodeURIComponent(channelToSend)}&service=${encodeURIComponent("YouTube SMM")}&plan=${encodeURIComponent(planName)}&amount=${encodeURIComponent(price)}`;
+      setTimeout(() => {
+        window.location.href = url;
+      }, 250);
+    }
+
+    // Back button se wapas aane par button text reset karein
+    window.addEventListener('pageshow', function () {
+      document.querySelectorAll('.buy-btn').forEach(btn => {
+        if (btn.dataset.originalText) {
+          btn.innerHTML = btn.dataset.originalText;
+          delete btn.dataset.loading;
+        }
+      });
+    });
+
+    // Live Floating Glowing Particles Effect
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let width, height, dots = [];
+    const colors = ['#ef4444', '#dc2626', '#f59e0b', '#3b82f6'];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 42; i++) {
+      dots.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.2 + 0.8,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: Math.random() * 0.7 + 0.25
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (let d of dots) {
+        d.x += d.vx;
+        d.y += d.vy;
+
+        if (d.x < 0) d.x = width;
+        if (d.x > width) d.x = 0;
+        if (d.y < 0) d.y = height;
+        if (d.y > height) d.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = d.color;
+        ctx.globalAlpha = d.alpha;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = d.color;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
